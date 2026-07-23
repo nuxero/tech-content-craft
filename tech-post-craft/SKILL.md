@@ -1,5 +1,5 @@
 ---
-name: tech-content-craft
+name: tech-post-craft
 description: Draft and review technical blog posts following a problem-solution narrative arc with focused structure. Use when the user wants to write, draft, review, outline, or improve a tech blog post.
 license: MIT
 metadata:
