@@ -4,7 +4,7 @@ description: Draft and review technical blog posts following a problem-solution 
 license: MIT
 metadata:
   author: hector-zelaya
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Tech Blog Post Drafting & Review
@@ -26,7 +26,7 @@ Every post follows this structure:
 Problem → Solution → (Demo) → Best Practices → Conclusion
 ```
 
-- **Problem**: Set up the challenge or pain point the reader faces. Make it concrete and relatable.
+- **Problem**: Lead with the stakes — the consequence or risk the reader actually cares about — not the surface setup. Make it concrete with a specific failure.
 - **Solution**: Introduce the approach, tool, or architecture that addresses the problem.
 - **Demo** (optional): Walk through a working example, video, or code snippet that proves the solution works.
 - **Best Practices**: Distill lessons learned, tradeoffs, and actionable recommendations.
@@ -38,15 +38,20 @@ Problem → Solution → (Demo) → Best Practices → Conclusion
 - 5-6 main sections total (including intro and conclusion)
 - Each section must naturally lead into the next — use a transitional sentence or question at the end of each section
 - Relevant processes or procedures that distract from the main idea should be linked to (not explained inline)
+- State each supporting point once, in the place it lands hardest. If a contrast or concept appears in three sections, keep the strongest instance and cut the rest.
+- Introduce the demo, project, or repo exactly once — name, description, and link together — not spread across multiple sentences or sections.
 
 ## Writing Style
 
-- Define relevant concepts when first introduced — assume the reader is technical but may not know this specific domain
+- Define concepts and expand acronyms on first use (e.g., "retrieval-augmented generation (RAG)"), even common ones — assume the reader is technical but may arrive mid-stream and not know this specific domain
 - Prefer bullet points and mermaid diagrams over long paragraphs for complex concepts
 - Keep paragraphs short (3-5 sentences max)
 - Use second person ("you") or first person plural ("we") to address the reader
 - Be direct and practical — avoid filler and marketing fluff in the body
-- Section headers should be descriptive and scannable
+- Don't write about the writing. Cut meta-commentary that justifies the post's or demo's scope ("this is not a guide to X," "every omission is deliberate," "chosen because it's simple," "this demo deliberately avoids that"). State what the thing *is* or *does*, not why you chose to include or exclude it.
+- Keep conceptual claims general and let the example be specific. If the demo uses one concrete form of a thing (documents, Postgres, one cloud provider), don't let that narrow the idea's framing — state the general case, then show the specific example.
+- Frame caveats and limitations as what a reader adds next, not as the demo's failings. "A production system hardens identity" reads better than "the demo's auth is weak."
+- Section headers should be descriptive and scannable. Prefer topic-specific headers ("Scope the Query, Not the Output") over generic ones ("Key Takeaway", "Conclusion").
 
 ## Code Snippets
 
@@ -85,6 +90,8 @@ Use mermaid diagrams when explaining:
 - Decision trees
 
 Keep diagrams focused — max 8-10 nodes. If more complex, split into multiple diagrams.
+
+Diagram the recommended approach, not the anti-pattern. Showing the wrong flow next to the right one forces the reader to hold two mental models at once. Let prose carry the contrast; let the diagram show the solution.
 
 ## Drafting Process
 
@@ -133,21 +140,32 @@ Format the change log as a markdown list grouped by section:
 
 This gives the author full visibility into editorial decisions and makes it easy to accept, reject, or discuss individual changes.
 
+When the author has made their own edits between review rounds, regenerate the change log as a diff between the original and the current file, grouped by section — a consolidated list of actual differences, not a running history of the editing session.
+
 ## Review Checklist
 
 When reviewing a post (yours or an existing draft), check:
 
 - [ ] Single main idea is clear within the first two paragraphs
+- [ ] Problem leads with the stakes/consequence, not the surface setup
 - [ ] No more than 3 supporting ideas
+- [ ] Each supporting point is stated once, not repeated across sections
 - [ ] Follows problem → solution → (demo) → best practices arc
 - [ ] 5-6 main sections (including intro and conclusion)
 - [ ] Each section transitions naturally to the next
 - [ ] Tangential procedures are linked, not explained inline
-- [ ] Concepts are defined on first use
+- [ ] Concepts are defined and acronyms expanded on first use
+- [ ] No meta-commentary about the post's or demo's scope ("deliberately," "on purpose," "chosen because")
+- [ ] Conceptual claims stay general; the example carries the specifics
+- [ ] Limitations are framed as what to add for production, not as the demo's failings
+- [ ] The demo/project/repo is introduced exactly once
+- [ ] Diagrams show the recommended approach, not the anti-pattern
+- [ ] No end-of-post summary or checklist that merely re-lists points already made
 - [ ] Bullets or diagrams used for complex concepts (no walls of text)
 - [ ] Every code snippet is preceded by a prose explanation
 - [ ] Code includes inline comments that reference the explanation
 - [ ] Title is specific and includes the primary technology/topic
+- [ ] Section headers are topic-specific, not generic
 - [ ] Conclusion has a clear next step or call to action
 
 ## Tone & Voice Reference
