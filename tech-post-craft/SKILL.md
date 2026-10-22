@@ -13,10 +13,10 @@ metadata:
 
 When asked to draft or review a tech blog post, follow these phases in order:
 
-1. **Clarify the topic** — identify the single main idea and up to 3 supporting ideas
-2. **Outline** — structure 5-6 sections following the narrative arc
-3. **Draft** — write the post applying all style rules below
-4. **Review** — evaluate against the checklist
+1. **Clarify the topic**: identify the single main idea and up to 3 supporting ideas
+2. **Outline**: structure 5-6 sections following the narrative arc
+3. **Draft**: write the post applying all style rules below
+4. **Review**: evaluate against the checklist
 
 ## Narrative Arc
 
@@ -26,7 +26,7 @@ Every post follows this structure:
 Problem → Solution → (Demo) → Best Practices → Conclusion
 ```
 
-- **Problem**: Lead with the stakes — the consequence or risk the reader actually cares about — not the surface setup. Make it concrete with a specific failure.
+- **Problem**: Lead with the stakes, meaning the consequence or risk the reader actually cares about, not the surface setup. Make it concrete with a specific failure.
 - **Solution**: Introduce the approach, tool, or architecture that addresses the problem.
 - **Demo** (optional): Walk through a working example, video, or code snippet that proves the solution works.
 - **Best Practices**: Distill lessons learned, tradeoffs, and actionable recommendations.
@@ -36,29 +36,33 @@ Problem → Solution → (Demo) → Best Practices → Conclusion
 
 - One main idea per post, maximum 3 supporting ideas
 - 5-6 main sections total (including intro and conclusion)
-- Each section must naturally lead into the next — use a transitional sentence or question at the end of each section
+- Each section must naturally lead into the next, using a transitional sentence or question at the end of each section
 - Relevant processes or procedures that distract from the main idea should be linked to (not explained inline)
 - State each supporting point once, in the place it lands hardest. If a contrast or concept appears in three sections, keep the strongest instance and cut the rest.
-- Introduce the demo, project, or repo exactly once — name, description, and link together — not spread across multiple sentences or sections.
+- Introduce the demo, project, or repo exactly once, with name, description, and link together, not spread across multiple sentences or sections.
 
 ## Writing Style
 
-- Define concepts and expand acronyms on first use (e.g., "retrieval-augmented generation (RAG)"), even common ones — assume the reader is technical but may arrive mid-stream and not know this specific domain
+- Define concepts and expand acronyms on first use (e.g., "retrieval-augmented generation (RAG)"), even common ones. Assume the reader is technical but may arrive mid-stream and not know this specific domain
 - Prefer bullet points and mermaid diagrams over long paragraphs for complex concepts
 - Keep paragraphs short (3-5 sentences max)
 - Use second person ("you") or first person plural ("we") to address the reader
-- Be direct and practical — avoid filler and marketing fluff in the body
-- Don't write about the writing. Cut meta-commentary that justifies the post's or demo's scope ("this is not a guide to X," "every omission is deliberate," "chosen because it's simple," "this demo deliberately avoids that"). State what the thing *is* or *does*, not why you chose to include or exclude it.
-- Keep conceptual claims general and let the example be specific. If the demo uses one concrete form of a thing (documents, Postgres, one cloud provider), don't let that narrow the idea's framing — state the general case, then show the specific example.
-- Frame caveats and limitations as what a reader adds next, not as the demo's failings. "A production system hardens identity" reads better than "the demo's auth is weak."
-- Section headers should be descriptive and scannable. Prefer topic-specific headers ("Scope the Query, Not the Output") over generic ones ("Key Takeaway", "Conclusion").
+- Be direct and practical, and avoid filler and marketing fluff in the body
+- Write in a conversational, straightforward voice. Favor complete sentences with natural connective words (and, but, so, because) over clipped or staccato phrasing
+- Do not use em dashes. Where you'd reach for one, use a comma, a colon, parentheses, or split into two sentences. The same goes for the en dash used as a connector
+- Avoid the "statement. fragment. fragment." pause-for-emphasis rhythm. Don't drop isolated sentence fragments for dramatic effect. If a fragment is doing emphasis work, fold it back into a full sentence
+- Vary sentence length naturally, but keep each sentence grammatically complete
+- Don't write about the writing. Cut meta-commentary that justifies the post's or demo's scope ("this is not a guide to X," "every omission is deliberate," "chosen because it's simple," "this demo deliberately avoids that"). State what the thing *is* or *does*, not why you chose to include or exclude it, or what the thing *is not*.
+- Keep conceptual claims general and let the example be specific. If the demo uses one concrete form of a thing (documents, Postgres, one cloud provider), don't let that narrow the idea's framing. State the general case, then show the specific example
+- Frame caveats and limitations as what a reader adds next, not as the demo's failings. "A production system hardens identity" reads better than "the demo's auth is weak"
+- Section headers should be descriptive and scannable. Prefer topic-specific headers ("Scope the Query, Not the Output") over generic ones ("Key Takeaway", "Conclusion")
 
 ## Code Snippets
 
 Code must always follow this pattern:
 
-1. **Prose explanation first** — describe what the code does and why, before showing it
-2. **Code block with inline comments** — comments should reference the prose explanation so the reader can connect both
+1. **Prose explanation first**: describe what the code does and why, before showing it
+2. **Code block with inline comments**: comments should reference the prose explanation so the reader can connect both
 
 Example of correct pattern:
 
@@ -89,7 +93,7 @@ Use mermaid diagrams when explaining:
 - Request/response flows
 - Decision trees
 
-Keep diagrams focused — max 8-10 nodes. If more complex, split into multiple diagrams.
+Keep diagrams focused, with a max of 8-10 nodes. If more complex, split into multiple diagrams.
 
 Diagram the recommended approach, not the anti-pattern. Showing the wrong flow next to the right one forces the reader to hold two mental models at once. Let prose carry the contrast; let the diagram show the solution.
 
@@ -122,8 +126,8 @@ After drafting (or when reviewing an existing post), evaluate against the review
 
 When reviewing an existing post, produce **two artifacts**:
 
-1. **Revised draft** — a new version of the post with all suggested changes applied
-2. **Change log** — a separate document explaining:
+1. **Revised draft**: a new version of the post with all suggested changes applied
+2. **Change log**: a separate document explaining:
    - What was changed (section or line-level)
    - Why it was changed (which rule or principle it violated, or what it improves)
    - Any tradeoffs or alternatives considered
@@ -135,12 +139,12 @@ Format the change log as a markdown list grouped by section:
 
 ### [Section Name]
 - **Change**: [description of what changed]
-  **Reason**: [why — reference a specific rule, clarity issue, or structural improvement]
+  **Reason**: [why; reference a specific rule, clarity issue, or structural improvement]
 ```
 
 This gives the author full visibility into editorial decisions and makes it easy to accept, reject, or discuss individual changes.
 
-When the author has made their own edits between review rounds, regenerate the change log as a diff between the original and the current file, grouped by section — a consolidated list of actual differences, not a running history of the editing session.
+When the author has made their own edits between review rounds, regenerate the change log as a diff between the original and the current file, grouped by section. It should be a consolidated list of actual differences, not a running history of the editing session.
 
 ## Review Checklist
 
@@ -161,6 +165,9 @@ When reviewing a post (yours or an existing draft), check:
 - [ ] The demo/project/repo is introduced exactly once
 - [ ] Diagrams show the recommended approach, not the anti-pattern
 - [ ] No end-of-post summary or checklist that merely re-lists points already made
+- [ ] No em dashes; emphasis and asides handled with commas, colons, parentheses, or separate sentences
+- [ ] No "statement. fragment. fragment." pauses; sentences are grammatically complete
+- [ ] Voice reads conversational and straightforward, not clipped or staccato
 - [ ] Bullets or diagrams used for complex concepts (no walls of text)
 - [ ] Every code snippet is preceded by a prose explanation
 - [ ] Code includes inline comments that reference the explanation
@@ -172,7 +179,8 @@ When reviewing a post (yours or an existing draft), check:
 
 The writing voice is:
 
-- **Expert but accessible** — demonstrate deep knowledge without being condescending
-- **Practical over theoretical** — lead with what the reader can do, not abstract concepts
-- **Direct** — state positions clearly, acknowledge tradeoffs honestly
-- **Structured** — use headers, bullets, and visual breaks to respect the reader's time
+- **Expert but accessible**: demonstrate deep knowledge without being condescending
+- **Practical over theoretical**: lead with what the reader can do, not abstract concepts
+- **Direct**: state positions clearly, acknowledge tradeoffs honestly
+- **Structured**: use headers, bullets, and visual breaks to respect the reader's time
+- **Conversational**: write the way you'd explain something to a colleague, in complete sentences, not clipped fragments
